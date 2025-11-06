@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Software Requirements Specification - Password Manager</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+            background-color: #f5f5f5;
+            color: #333;
+        }
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+        }
+        .title-page {
+            text-align: center;
+            border-bottom: 3px solid #2c3e50;
+            padding-bottom: 30px;
+            margin-bottom: 40px;
+        }
+        .title-page h1 {
+            color: #2c3e50;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+        .title-page h2 {
+            color: #34495e;
+            font-size: 1.5em;
+            margin-bottom: 20px;
+        }
+        .title-page .info {
+            font-size: 1.1em;
+            color: #7f8c8d;
+        }
+        h1 {
+            color: #2c3e50;
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 10px;
+            margin-top: 40px;
+        }
+        h2 {
+            color: #34495e;
+            margin-top: 30px;
+            margin-bottom: 15px;
+        }
+        h3 {
+            color: #2980b9;
+            margin-top: 25px;
+            margin-bottom: 10px;
+        }
+        h4 {
+            color: #8e44ad;
+            margin-top: 20px;
+            margin-bottom: 8px;
+        }
+        .toc {
+            background: #ecf0f1;
+            padding: 20px;
+            border-radius: 5px;
+            margin: 20px 0;
+        }
+        .toc ul {
+            list-style-type: none;
+            padding-left: 0;
+        }
+        .toc li {
+            margin: 8px 0;
+        }
+        .toc a {
+            text-decoration: none;
+            color: #2c3e50;
+            font-weight: 500;
+        }
+        .toc a:hover {
+            color: #3498db;
+        }
+        .requirement {
+            background: #f8f9fa;
+            border-left: 4px solid #3498db;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 0 5px 5px 0;
+        }
+        .requirement-id {
+            font-weight: bold;
+            color: #2c3e50;
+        }
+        .feature-box {
+            background: #e8f5e8;
+            border: 1px solid #27ae60;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+        }
+        .security-box {
+            background: #fdf2e9;
+            border: 1px solid #e67e22;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+        th, td {
+            border: 1px solid #bdc3c7;
+            padding: 12px;
+            text-align: left;
+        }
+        th {
+            background-color: #34495e;
+            color: white;
+            font-weight: bold;
+        }
+        tr:nth-child(even) {
+            background-color: #f8f9fa;
+        }
+        .tech-stack {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+        .tech-item {
+            background: #3498db;
+            color: white;
+            padding: 15px;
+            border-radius: 5px;
+            text-align: center;
+            font-weight: bold;
+        }
+        .diagram {
+            background: #f8f9fa;
+            border: 2px dashed #bdc3c7;
+            padding: 30px;
+            text-align: center;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+        .footer {
+            text-align: center;
+            margin-top: 50px;
+            padding-top: 20px;
+            border-top: 2px solid #ecf0f1;
+            color: #7f8c8d;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Title Page -->
+        <div class="title-page">
+            <h1>Software Requirements Specification</h1>
+            <h2>Secure Password Manager</h2>
+            <div class="info">
+                <p><strong>Project:</strong> Web-based Password Management System</p>
+                <p><strong>Version:</strong> 1.0</p>
+                <p><strong>Date:</strong> January 2025</p>
+                <p><strong>Document Type:</strong> Capstone Project SRS</p>
+            </div>
+        </div>
+
+        <!-- Table of Contents -->
+        <div class="toc">
+            <h2>Table of Contents</h2>
+            <ul>
+                <li><a href="#introduction">1. Introduction</a></li>
+                <li><a href="#overall-description">2. Overall Description</a></li>
+                <li><a href="#specific-requirements">3. Specific Requirements</a></li>
+                <li><a href="#external-interfaces">4. External Interface Requirements</a></li>
+                <li><a href="#system-features">5. System Features</a></li>
+                <li><a href="#other-requirements">6. Other Requirements</a></li>
+                <li><a href="#appendices">7. Appendices</a></li>
+            </ul>
+        </div>
+
+        <!-- 1. Introduction -->
+        <section id="introduction">
+            <h1>1. Introduction</h1>
+            
+            <h2>1.1 Purpose</h2>
+            <p>This Software Requirements Specification (SRS) document describes the requirements for a secure, web-based password management system. The purpose of this system is to provide users with a centralized, encrypted vault for storing and managing their passwords across multiple online accounts, while ensuring security, usability, and accessibility.</p>
+
+            <h2>1.2 Scope</h2>
+            <p>The Password Manager system covers the following scope:</p>
+            <ul>
+                <li><strong>In Scope:</strong>
+                    <ul>
+                        <li>User registration and authentication</li>
+                        <li>Secure password storage with encryption</li>
+                        <li>Password generation and management</li>
+                        <li>Web-based user interface</li>
+                        <li>Search and filtering capabilities</li>
+                        <li>Email verification system</li>
+                        <li>Password recovery functionality</li>
+                    </ul>
+                </li>
+                <li><strong>Out of Scope:</strong>
+                    <ul>
+                        <li>Mobile applications (iOS/Android)</li>
+                        <li>Browser extension integration</li>
+                        <li>Two-factor authentication</li>
+                        <li>Password sharing between users</li>
+                        <li>Advanced password analysis and reporting</li>
+                        <li>Integration with third-party password managers</li>
+                    </ul>
+                </li>
+            </ul>
+
+            <h2>1.3 Definitions, Acronyms, and Abbreviations</h2>
+            <table>
+                <tr>
+                    <th>Term</th>
+                    <th>Definition</th>
+                </tr>
+                <tr>
+                    <td>AES</td>
+                    <td>Advanced Encryption Standard - symmetric encryption algorithm</td>
+                </tr>
+                <tr>
+                    <td>API</td>
+                    <td>Application Programming Interface</td>
+                </tr>
+                <tr>
+                    <td>CRUD</td>
+                    <td>Create, Read, Update, Delete operations</td>
+                </tr>
+                <tr>
+                    <td>JWT</td>
+                    <td>JSON Web Token - for secure authentication</td>
+                </tr>
+                <tr>
+                    <td>Redux</td>
+                    <td>State management library for JavaScript applications</td>
+                </tr>
+                <tr>
+                    <td>Supabase</td>
+                    <td>Backend-as-a-Service platform providing database and authentication</td>
+                </tr>
+                <tr>
+                    <td>UI/UX</td>
+                    <td>User Interface/User Experience</td>
+                </tr>
+            </table>
+
+            <h2>1.4 References</h2>
+            <ul>
+                <li>IEEE Std 830-1998, IEEE Recommended Practice for Software Requirements Specifications</li>
+                <li>React Documentation - <a href="https://reactjs.org/docs">https://reactjs.org/docs</a></li>
+                <li>Supabase Documentation - <a href="https://supabase.com/docs">https://supabase.com/docs</a></li>
+                <li>Redux Toolkit Documentation - <a href="https://redux-toolkit.js.org/">https://redux-toolkit.js.org/</a></li>
+                <li>Crypto-JS Documentation - <a href="https://cryptojs.gitbook.io/">https://cryptojs.gitbook.io/</a></li>
+                <li>OWASP Password Storage Cheat Sheet - <a href="https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html">https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html</a></li>
+            </ul>
+        </section>
+
+        <!-- 2. Overall Description -->
+        <section id="overall-description">
+            <h1>2. Overall Description</h1>
+
+            <h2>2.1 Product Perspective</h2>
+            <p>The Password Manager is a standalone web application built as a Single Page Application (SPA) using React.js. The system operates as a client-server architecture where:</p>
+            <ul>
+                <li><strong>Frontend:</strong> React-based web application running in modern browsers</li>
+                <li><strong>Backend:</strong> Supabase provides database, authentication, and API services</li>
+                <li><strong>Deployment:</strong> Web-based deployment accessible via standard web browsers</li>
+            </ul>
+
+            <h2>2.2 Product Functions</h2>
+            <div class="feature-box">
+                <h3>Core Features:</h3>
+                <ul>
+                    <li><strong>User Management:</strong> Registration, login, logout, email verification</li>
+                    <li><strong>Password Storage:</strong> Encrypted storage of passwords and associated metadata</li>
+                    <li><strong>Password Generation:</strong> Automatic generation of secure passwords</li>
+                    <li><strong>Password Management:</strong> Add, edit, delete, and view stored passwords</li>
+                    <li><strong>Search & Filter:</strong> Find passwords by site name, URL, or username</li>
+                    <li><strong>Security:</strong> AES encryption for password storage</li>
+                    <li><strong>Recovery:</strong> Password reset functionality via email</li>
+                </ul>
+            </div>
+
+            <h2>2.3 User Characteristics</h2>
+            <table>
+                <tr>
+                    <th>User Type</th>
+                    <th>Characteristics</th>
+                    <th>Technical Proficiency</th>
+                </tr>
+                <tr>
+                    <td>General Users</td>
+                    <td>Individuals managing personal passwords</td>
+                    <td>Basic to intermediate web browsing skills</td>
+                </tr>
+                <tr>
+                    <td>Students</td>
+                    <td>Academic users with multiple online accounts</td>
+                    <td>Intermediate technical skills</td>
+                </tr>
+                <tr>
+                    <td>Professionals</td>
+                    <td>Business users requiring secure password management</td>
+                    <td>Intermediate to advanced technical skills</td>
+                </tr>
+            </table>
+
+            <h2>2.4 Constraints</h2>
+            <ul>
+                <li><strong>Browser Compatibility:</strong> Modern browsers supporting ES6+ features</li>
+                <li><strong>Network Dependency:</strong> Requires internet connection for authentication and data sync</li>
+                <li><strong>Storage Limitations:</strong> Browser local storage limitations for offline functionality</li>
+                <li><strong>Security:</strong> Must comply with data protection regulations</li>
+                <li><strong>Performance:</strong> Response time should be under 2 seconds for most operations</li>
+            </ul>
+
+            <h2>2.5 Assumptions and Dependencies</h2>
+            <ul>
+                <li>Users have access to a modern web browser</li>
+                <li>Users have a valid email address for account verification</li>
+                <li>Supabase service remains available and stable</li>
+                <li>Users understand basic password security principles</li>
+                <li>Internet connectivity is available for authentication and data operations</li>
+            </ul>
+        </section>
+
+        <!-- 3. Specific Requirements -->
+        <section id="specific-requirements">
+            <h1>3. Specific Requirements</h1>
+
+            <h2>3.1 Functional Requirements</h2>
+
+            <div class="requirement">
+                <div class="requirement-id">FR-001: User Registration</div>
+                <p>The system shall allow new users to create accounts by providing email and password.</p>
+                <ul>
+                    <li>Input: Email address, password, password confirmation</li>
+                    <li>Output: Account creation confirmation, verification email sent</li>
+                    <li>Validation: Email format, password strength, password match</li>
+                </ul>
+            </div>
+
+            <div class="requirement">
+                <div class="requirement-id">FR-002: User Authentication</div>
+                <p>The system shall authenticate users using email and password credentials.</p>
+                <ul>
+                    <li>Input: Email address, password</li>
+                    <li>Output: Authentication success/failure, session token</li>
+                    <li>Security: Secure session management, automatic logout on inactivity</li>
+                </ul>
+            </div>
+
+            <div class="requirement">
+                <div class="requirement-id">FR-003: Email Verification</div>
+                <p>The system shall require email verification before granting full access to the password vault.</p>
+                <ul>
+                    <li>Input: Verification token from email</li>
+                    <li>Output: Account activation confirmation</li>
+                    <li>Process: Send verification email, validate token, activate account</li>
+                </ul>
+            </div>
+
+            <div class="requirement">
+                <div class="requirement-id">FR-004: Password Storage</div>
+                <p>The system shall securely store passwords with AES encryption.</p>
+                <ul>
+                    <li>Input: Site name, URL, username, password</li>
+                    <li>Output: Encrypted password entry stored in database</li>
+                    <li>Security: AES-256 encryption, secure key management</li>
+                </ul>
+            </div>
+
+            <div class="requirement">
+                <div class="requirement-id">FR-005: Password Generation</div>
+                <p>The system shall generate secure passwords with configurable parameters.</p>
+                <ul>
+                    <li>Input: User request for password generation</li>
+                    <li>Output: 16-character password with mixed case, numbers, symbols</li>
+                    <li>Criteria: At least one character from each category (uppercase, lowercase, numbers, symbols)</li>
+                </ul>
+            </div>
+
+            <div class="requirement">
+                <div class="requirement-id">FR-006: Password Management</div>
+                <p>The system shall provide CRUD operations for password entries.</p>
+                <ul>
+                    <li>Create: Add new password entries</li>
+                    <li>Read: View stored passwords (decrypted)</li>
+                    <li>Update: Modify existing password entries</li>
+                    <li>Delete: Remove password entries</li>
+                </ul>
+            </div>
+
+            <div class="requirement">
+                <div class="requirement-id">FR-007: Search and Filter</div>
+                <p>The system shall allow users to search and filter stored passwords.</p>
+                <ul>
+                    <li>Input: Search term (site name, URL, username)</li>
+                    <li>Output: Filtered list of matching password entries</li>
+                    <li>Functionality: Real-time search, case-insensitive matching</li>
+                </ul>
+            </div>
+
+            <div class="requirement">
+                <div class="requirement-id">FR-008: Password Recovery</div>
+                <p>The system shall provide password reset functionality via email.</p>
+                <ul>
+                    <li>Input: Email address for password reset</li>
+                    <li>Output: Password reset email with secure link</li>
+                    <li>Process: Generate reset token, send email, validate token, allow password change</li>
+                </ul>
+            </div>
+
+            <h2>3.2 Non-Functional Requirements</h2>
+
+            <div class="security-box">
+                <h3>Security Requirements</h3>
+                <ul>
+                    <li><strong>SR-001:</strong> All passwords shall be encrypted using AES-256 encryption</li>
+                    <li><strong>SR-002:</strong> User sessions shall timeout after 30 minutes of inactivity</li>
+                    <li><strong>SR-003:</strong> All data transmission shall use HTTPS protocol</li>
+                    <li><strong>SR-004:</strong> User passwords shall meet minimum complexity requirements</li>
+                    <li><strong>SR-005:</strong> Email verification shall be required before account activation</li>
+                </ul>
+            </div>
+
+            <div class="requirement">
+                <div class="requirement-id">Performance Requirements</div>
+                <ul>
+                    <li><strong>PR-001:</strong> Page load time shall be under 3 seconds</li>
+                    <li><strong>PR-002:</strong> Password operations (add/edit/delete) shall complete within 2 seconds</li>
+                    <li><strong>PR-003:</strong> Search operations shall return results within 1 second</li>
+                    <li><strong>PR-004:</strong> System shall support up to 1000 concurrent users</li>
+                </ul>
+            </div>
+
+            <div class="requirement">
+                <div class="requirement-id">Usability Requirements</div>
+                <ul>
+                    <li><strong>UR-001:</strong> User interface shall be intuitive and require minimal training</li>
+                    <li><strong>UR-002:</strong> System shall provide clear error messages and user feedback</li>
+                    <li><strong>UR-003:</strong> Interface shall be responsive and work on desktop and tablet devices</li>
+                    <li><strong>UR-004:</strong> Password generation shall be accessible via single click</li>
+                </ul>
+            </div>
+
+            <div class="requirement">
+                <div class="requirement-id">Reliability and Availability</div>
+                <ul>
+                    <li><strong>RA-001:</strong> System availability shall be 99.5% uptime</li>
+                    <li><strong>RA-002:</strong> Data backup shall occur daily</li>
+                    <li><strong>RA-003:</strong> System shall gracefully handle network failures</li>
+                    <li><strong>RA-004:</strong> Error recovery mechanisms shall be implemented</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- 4. External Interface Requirements -->
+        <section id="external-interfaces">
+            <h1>4. External Interface Requirements</h1>
+
+            <h2>4.1 User Interfaces</h2>
+            <p>The system shall provide the following user interface components:</p>
+            <ul>
+                <li><strong>Landing Page:</strong> Welcome screen with login/signup options</li>
+                <li><strong>Authentication Pages:</strong> Login and signup forms with validation</li>
+                <li><strong>Verification Page:</strong> Email verification interface</li>
+                <li><strong>Password Vault:</strong> Main dashboard displaying stored passwords</li>
+                <li><strong>Password Form:</strong> Modal for adding/editing password entries</li>
+                <li><strong>Search Interface:</strong> Real-time search functionality</li>
+            </ul>
+
+            <h2>4.2 Hardware Interfaces</h2>
+            <table>
+                <tr>
+                    <th>Component</th>
+                    <th>Minimum Requirements</th>
+                </tr>
+                <tr>
+                    <td>Processor</td>
+                    <td>1.5 GHz dual-core processor</td>
+                </tr>
+                <tr>
+                    <td>Memory</td>
+                    <td>4 GB RAM</td>
+                </tr>
+                <tr>
+                    <td>Storage</td>
+                    <td>100 MB available disk space</td>
+                </tr>
+                <tr>
+                    <td>Network</td>
+                    <td>Broadband internet connection (minimum 1 Mbps)</td>
+                </tr>
+                <tr>
+                    <td>Display</td>
+                    <td>1024x768 resolution minimum</td>
+                </tr>
+            </table>
+
+            <h2>4.3 Software Interfaces</h2>
+            <div class="tech-stack">
+                <div class="tech-item">React 19.1.1</div>
+                <div class="tech-item">Redux Toolkit 2.8.2</div>
+                <div class="tech-item">Supabase 2.53.0</div>
+                <div class="tech-item">Crypto-JS 4.2.0</div>
+                <div class="tech-item">Node.js 16+</div>
+                <div class="tech-item">Modern Browsers</div>
+            </div>
+
+            <h2>4.4 Communication Interfaces</h2>
+            <ul>
+                <li><strong>HTTP/HTTPS:</strong> RESTful API communication with Supabase</li>
+                <li><strong>Email Service:</strong> SMTP integration for verification and recovery emails</li>
+                <li><strong>WebSocket:</strong> Real-time updates for authentication state changes</li>
+                <li><strong>JSON:</strong> Data exchange format for API communications</li>
+            </ul>
+        </section>
+
+        <!-- 5. System Features -->
+        <section id="system-features">
+            <h1>5. System Features</h1>
+
+            <h2>5.1 User Authentication System</h2>
+            <div class="feature-box">
+                <h3>Description:</h3>
+                <p>Comprehensive authentication system handling user registration, login, email verification, and password recovery.</p>
+                
+                <h3>Inputs:</h3>
+                <ul>
+                    <li>Registration: Email, password, password confirmation</li>
+                    <li>Login: Email, password</li>
+                    <li>Recovery: Email address</li>
+                </ul>
+                
+                <h3>Processing:</h3>
+                <ul>
+                    <li>Validate input data format and requirements</li>
+                    <li>Hash passwords using secure algorithms</li>
+                    <li>Generate and manage JWT tokens</li>
+                    <li>Send verification/recovery emails</li>
+                </ul>
+                
+                <h3>Outputs:</h3>
+                <ul>
+                    <li>Authentication success/failure responses</li>
+                    <li>Session tokens for authorized access</li>
+                    <li>Email notifications for verification/recovery</li>
+                </ul>
+            </div>
+
+            <h2>5.2 Password Management System</h2>
+            <div class="feature-box">
+                <h3>Description:</h3>
+                <p>Secure password storage and management system with encryption, generation, and CRUD operations.</p>
+                
+                <h3>Inputs:</h3>
+                <ul>
+                    <li>Password entry: Site name, URL, username, password</li>
+                    <li>Search queries: Text-based search terms</li>
+                    <li>Generation requests: Password generation triggers</li>
+                </ul>
+                
+                <h3>Processing:</h3>
+                <ul>
+                    <li>Encrypt passwords using AES-256 encryption</li>
+                    <li>Store encrypted data in Supabase database</li>
+                    <li>Generate secure passwords with mixed character sets</li>
+                    <li>Filter and search through stored entries</li>
+                </ul>
+                
+                <h3>Outputs:</h3>
+                <ul>
+                    <li>Encrypted password storage confirmation</li>
+                    <li>Decrypted passwords for display</li>
+                    <li>Generated secure passwords</li>
+                    <li>Filtered search results</li>
+                </ul>
+            </div>
+
+            <h2>5.3 Security and Encryption</h2>
+            <div class="security-box">
+                <h3>Description:</h3>
+                <p>Multi-layered security system ensuring data protection and secure user sessions.</p>
+                
+                <h3>Security Measures:</h3>
+                <ul>
+                    <li>AES-256 encryption for password storage</li>
+                    <li>Secure session management with automatic timeout</li>
+                    <li>HTTPS-only communication</li>
+                    <li>Email verification for account activation</li>
+                    <li>Secure password generation algorithms</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- 6. Other Requirements -->
+        <section id="other-requirements">
+            <h1>6. Other Requirements</h1>
+
+            <h2>6.1 Legal and Regulatory Requirements</h2>
+            <ul>
+                <li><strong>Data Protection:</strong> Compliance with GDPR and data protection regulations</li>
+                <li><strong>Privacy:</strong> User data privacy protection and transparent data handling</li>
+                <li><strong>Security Standards:</strong> Adherence to OWASP security guidelines</li>
+                <li><strong>Accessibility:</strong> Basic web accessibility compliance (WCAG 2.1 Level A)</li>
+            </ul>
+
+            <h2>6.2 Future Enhancements</h2>
+            <ul>
+                <li><strong>Mobile Applications:</strong> Native iOS and Android applications</li>
+                <li><strong>Browser Extensions:</strong> Chrome, Firefox, and Safari extensions</li>
+                <li><strong>Two-Factor Authentication:</strong> TOTP and SMS-based 2FA</li>
+                <li><strong>Password Sharing:</strong> Secure password sharing between users</li>
+                <li><strong>Advanced Analytics:</strong> Password strength analysis and security reports</li>
+                <li><strong>Biometric Authentication:</strong> Fingerprint and face recognition support</li>
+                <li><strong>Offline Mode:</strong> Local storage and synchronization capabilities</li>
+                <li><strong>Import/Export:</strong> Support for importing from other password managers</li>
+            </ul>
+
+            <h2>6.3 Maintenance and Support</h2>
+            <ul>
+                <li>Regular security updates and patches</li>
+                <li>Database backup and recovery procedures</li>
+                <li>Performance monitoring and optimization</li>
+                <li>User support documentation and help system</li>
+            </ul>
+        </section>
+
+        <!-- 7. Appendices -->
+        <section id="appendices">
+            <h1>7. Appendices</h1>
+
+            <h2>7.1 Glossary</h2>
+            <table>
+                <tr>
+                    <th>Term</th>
+                    <th>Definition</th>
+                </tr>
+                <tr>
+                    <td>Authentication</td>
+                    <td>Process of verifying user identity</td>
+                </tr>
+                <tr>
+                    <td>Authorization</td>
+                    <td>Process of granting access to resources</td>
+                </tr>
+                <tr>
+                    <td>Encryption</td>
+                    <td>Process of converting data into secure format</td>
+                </tr>
+                <tr>
+                    <td>JWT</td>
+                    <td>JSON Web Token for secure data transmission</td>
+                </tr>
+                <tr>
+                    <td>Master Key</td>
+                    <td>Primary encryption key for password decryption</td>
+                </tr>
+                <tr>
+                    <td>Password Vault</td>
+                    <td>Secure storage container for user passwords</td>
+                </tr>
+                <tr>
+                    <td>Session</td>
+                    <td>Period of user interaction with the system</td>
+                </tr>
+                <tr>
+                    <td>SPA</td>
+                    <td>Single Page Application architecture</td>
+                </tr>
+            </table>
+
+            <h2>7.2 System Architecture Diagram</h2>
+            <div class="diagram">
+                <h3>Password Manager System Architecture</h3>
+                <pre>
+┌─────────────────┐    ┌─────────────────┐    ┌─────────────────┐
+│   Web Browser   │    │   React App     │    │   Supabase      │
+│   (Client)      │◄──►│   (Frontend)    │◄──►│   (Backend)     │
+└─────────────────┘    └─────────────────┘    └─────────────────┘
+         │                       │                       │
+         │                       │                       │
+         ▼                       ▼                       ▼
+┌─────────────────┐    ┌─────────────────┐    ┌─────────────────┐
+│   User Input    │    │   Redux Store   │    │   PostgreSQL    │
+│   Interface     │    │   (State Mgmt)  │    │   Database      │
+└─────────────────┘    └─────────────────┘    └─────────────────┘
+                                │
+                                ▼
+                       ┌─────────────────┐
+                       │   Crypto-JS     │
+                       │   (Encryption)  │
+                       └─────────────────┘
+                </pre>
+            </div>
+
+            <h2>7.3 Database Schema</h2>
+            <div class="diagram">
+                <h3>Password Manager Database Schema</h3>
+                <pre>
+Table: passwords
+├── id (Primary Key, UUID)
+├── user_id (Foreign Key, UUID)
+├── sitename (VARCHAR)
+├── url (VARCHAR)
+├── username (VARCHAR)
+├── password (TEXT, Encrypted)
+├── created_at (TIMESTAMP)
+└── updated_at (TIMESTAMP)
+
+Table: users (Supabase Auth)
+├── id (Primary Key, UUID)
+├── email (VARCHAR, Unique)
+├── encrypted_password (VARCHAR)
+├── email_confirmed_at (TIMESTAMP)
+├── created_at (TIMESTAMP)
+└── updated_at (TIMESTAMP)
+                </pre>
+            </div>
+
+            <h2>7.4 API Endpoints</h2>
+            <table>
+                <tr>
+                    <th>Method</th>
+                    <th>Endpoint</th>
+                    <th>Description</th>
+                </tr>
+                <tr>
+                    <td>POST</td>
+                    <td>/auth/signup</td>
+                    <td>User registration</td>
+                </tr>
+                <tr>
+                    <td>POST</td>
+                    <td>/auth/login</td>
+                    <td>User authentication</td>
+                </tr>
+                <tr>
+                    <td>POST</td>
+                    <td>/auth/logout</td>
+                    <td>User logout</td>
+                </tr>
+                <tr>
+                    <td>GET</td>
+                    <td>/passwords</td>
+                    <td>Fetch user passwords</td>
+                </tr>
+                <tr>
+                    <td>POST</td>
+                    <td>/passwords</td>
+                    <td>Create new password entry</td>
+                </tr>
+                <tr>
+                    <td>PUT</td>
+                    <td>/passwords/:id</td>
+                    <td>Update password entry</td>
+                </tr>
+                <tr>
+                    <td>DELETE</td>
+                    <td>/passwords/:id</td>
+                    <td>Delete password entry</td>
+                </tr>
+            </table>
+        </section>
+
+        <div class="footer">
+            <p><strong>Document Version:</strong> 1.0 | <strong>Last Updated:</strong> January 2025</p>
+            <p>This document serves as the official Software Requirements Specification for the Password Manager capstone project.</p>
+        </div>
+    </div>
+</body>
+</html>
